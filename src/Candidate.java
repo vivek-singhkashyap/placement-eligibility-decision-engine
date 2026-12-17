@@ -3,6 +3,7 @@ public class Candidate {
     private double percentage;
     private int backlogs;
     private int graduationYear;
+    boolean getPercentage;
 
     public Candidate(
         String name,

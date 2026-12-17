@@ -18,17 +18,11 @@ public class Main {
             0,
             2026
         );
-boolean percentagePass =
-            candidate.getPercentage() >= job.getMinimumPercentage();
-
-        boolean backlogPass =
-            candidate.getBacklogs() <= job.getMaximumBacklogs();
-
-        boolean yearPass =
-            candidate.getGraduationYear() == job.getRequiredGraduationYear();
-
-        boolean eligible =
-            percentagePass && backlogPass && yearPass;
+EligiblityRule[] rules = {
+            new PercentageRule(),
+            new BacklogRule(),
+            new GraduationYearRule()
+};
 
         System.out.println("================================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
@@ -39,14 +33,28 @@ boolean percentagePass =
         System.out.println("Company   : " + job.getCompany());
         System.out.println("Role      : " + job.getRole());
         System.out.println();
+boolean eligible = true;
 
-        System.out.println("Percentage      : " + (percentagePass ? "PASS" : "FAIL"));
-        System.out.println("Backlogs        : " + (backlogPass ? "PASS" : "FAIL"));
-        System.out.println("Graduation Year : " + (yearPass ? "PASS" : "FAIL"));
+        for (int i = 0; i < rules.length; i++) {
+            boolean passed = rules[i].check(candidate, job);
 
+            if (passed) {
+                System.out.println(rules[i].getRuleName() + " : PASS");
+            } else {
+                System.out.println(rules[i].getRuleName() + " : FAIL");
+                eligible = false;
+            }
+        }
         System.out.println();
-        System.out.println("Final Result : " + (eligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
+
+        if (eligible) {
+            System.out.println("Final Result : ELIGIBLE");
+        } else {
+            System.out.println("Final Result : NOT ELIGIBLE");
+        }
+
         System.out.println("================================");
-        src.close();   
-    }
+
+     src.close();   
+}
 }
